@@ -1,0 +1,33 @@
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    pool:
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+      max-life-time: 30m
+      validation-query: SELECT 1
+  flyway:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}
+    user: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    enabled: true
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=2000,expireAfterWrite=900s
+
+quanta:
+  layer:
+    name: MS
+    code: ms
+  module:
+    name: Inventory
+    code: inv
+
+logging:
+  level:
+    root: WARN
+    com.quanta: INFO

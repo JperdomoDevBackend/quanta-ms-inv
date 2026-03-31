@@ -1,0 +1,39 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+quanta:
+  module:
+    code: INV
+  tenancy:
+    enabled: true
+    mode: JWT
+    jwtClaim: tenantSlug
+    strict: true
+    skipPaths:
+      - /actuator
+      - /v3/api-docs
+      - /swagger-ui
+      - /swagger-ui.html
+      - /webjars
+      - /error
+      - /api/v1/sys/users/auth/login
+      - /api/v1/sys/auth/bootstrap
+    secrets:
+      region: us-east-1
+      secretNamePattern: "quanta/dev/tenants/{tenant}/db"
+    hikari:
+      maximumPoolSize: 3
+      minimumIdle: 0
+      connectionTimeoutMs: 30000
+      idleTimeoutMs: 60000
+      maxLifetimeMs: 1800000
+      poolNamePrefix: "quanta-tenant-"
+
+logging:
+  level:
+    com.quanta: DEBUG
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc: DEBUG
+
